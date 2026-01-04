@@ -1,10 +1,10 @@
 import { Router } from "express";
-import { usersController } from "../controllers/users";
-import { createInMemoryRepository } from "../adapters/createInMemoryRepository";
+import { userController } from "../controllers/user";
+import { userInMemoryRepository } from "../adapters/userInMemoryRepository";
 
 const router = Router();
-const repo = createInMemoryRepository();
-const controller = usersController(repo);
+const repo = userInMemoryRepository();
+const controller = userController(repo);
 
 router.get("/", controller.getUsers);
 router.get("/:id", controller.getUserById);

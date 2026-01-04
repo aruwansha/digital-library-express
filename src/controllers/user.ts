@@ -3,7 +3,7 @@ import { IUserRepository } from "../domain/ports/UserRepository";
 import { User } from "../domain/models/User";
 import { CreateUserRequest } from "../types/requests/users/CreateUserRequest";
 
-export const usersController = (repo: IUserRepository) => {
+export const userController = (repo: IUserRepository) => {
   const getUsers = async (req: Request, res: Response): Promise<void> => {
     try {
       const users = await repo.findAll(req.query);

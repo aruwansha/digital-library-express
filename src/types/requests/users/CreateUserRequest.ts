@@ -1,10 +1,9 @@
 import { Request } from 'express'
-import { CreateUserDto } from '../../../dtos/CreateUser.dto'
-import { CreateUserQueryParams } from '../../queries/users/CreateUserQueryParams'
+import { CreateUserDto } from '../../../dtos/users/CreateUser.dto'
 
 export type CreateUserRequest = Request<
   {}, // params
   {}, // response body
   CreateUserDto, // request body
-  CreateUserQueryParams // query
+  {} // query
 >

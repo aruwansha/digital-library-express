@@ -1,11 +1,13 @@
 import express from 'express'
-import usersRouter from './routes/users'
+import authRouter from './routes/auth'
+import usersRouter from './routes/user'
 
 const app = express();
 
 const PORT = 3000;
 
 app.use(express.json())
+app.use('/api/v1/auth', authRouter)
 app.use('/api/v1/users', usersRouter)
 
 

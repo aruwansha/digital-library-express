@@ -1,1 +1,1 @@
-{"root":["./src/index.ts"],"version":"5.9.3"}
+{"root":["./src/index.ts","./src/adapters/createinmemoryrepository.ts","./src/controllers/users.ts","./src/domain/models/books.ts","./src/domain/models/users.ts","./src/domain/ports/userrepository.ts","./src/dtos/books/createbook.dto.ts","./src/dtos/users/createuser.dto.ts","./src/routes/users.ts","./src/types/queries/users/createuserqueryparams.ts","./src/types/requests/books/createbookrequest.ts","./src/types/requests/users/createuserrequest.ts"],"errors":true,"version":"5.9.3"}
