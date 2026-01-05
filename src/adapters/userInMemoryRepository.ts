@@ -22,7 +22,7 @@ export const userInMemoryRepository = (
   };
 
   const findByEmail = async (email: string): Promise<User | null> => {
-    return store.get(email) || null;
+     return Array.from(store.values()).find(user => user.email === email) || null;
   };
 
   const create = async (
