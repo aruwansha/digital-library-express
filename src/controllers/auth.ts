@@ -13,19 +13,26 @@ export const authController = (repo: IUserRepository) => {
     res: Response
   ): Promise<void> => {
     try {
-      const { error } = loginValidation(req.body);
+      const payload: LoginDto = {
+        ...req.body,
+        email: req.body.email.toLowerCase(),
+      };
+
+      const { error } = loginValidation(payload);
       if (error) {
         res.status(400).json({ message: error.details[0].message });
         return;
       }
 
-      const user = await repo.findByEmail(req.body.email);
+      const user = await repo.findByEmail(payload.email);
       if (!user) {
-        res.status(400).json({ message: "email atau password salah" });
+        res
+          .status(400)
+          .json({ message: "email atau password salahh", payload });
         return;
       }
 
-      const isPasswordMatch = user?.password === req.body.password;
+      const isPasswordMatch = user?.password === payload.password;
       if (!isPasswordMatch) {
         res.status(404).json({ message: "email atau password salah" });
         return;
@@ -42,15 +49,30 @@ export const authController = (repo: IUserRepository) => {
     res: Response
   ): Promise<void> => {
     try {
-      const { error } = registerValidation(req.body);
+      const payload: RegisterDto = {
+        ...req.body,
+        email: req.body.email.toLowerCase(),
+      };
+
+      const { error } = registerValidation(payload);
       if (error) {
         res.status(400).json({ message: error.details[0].message });
         return;
       }
 
-      await repo.create(req.body);
-      res.status(200).json({ message: "behasil register" });
+      const isEmailTaken = await repo.findByEmail(payload.email);
+      if (isEmailTaken) {
+        res.status(400).json({ message: "Email already taken" });
+        return;
+      }
+
+      payload.role_id = 2
+      payload.max_borrow_limit = 1
+
+      const newUser = await repo.create(payload);
+      res.status(200).json({ message: "behasil register", data: newUser });
     } catch (err) {
+      console.error(err);
       res.status(500).json({ message: "Internal server error" });
     }
   };

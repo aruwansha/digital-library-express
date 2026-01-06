@@ -1,4 +1,8 @@
 import express from 'express'
+import dotenv from "dotenv";
+// environment
+dotenv.config();
+
 import authRouter from './routes/auth'
 import usersRouter from './routes/user'
 

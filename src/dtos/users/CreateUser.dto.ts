@@ -1,8 +1,8 @@
 export interface CreateUserDto {
-  firstName: string;
-  lastName: string;
+  firstname: string;
+  lastname: string;
   email: string;
   password: string;
-  maxBorrowLimit?: number;
-  roleId?: number;
+  max_borrow_limit?: number;
+  role_id?: number;
 }

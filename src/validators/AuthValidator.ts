@@ -4,8 +4,8 @@ import { LoginDto } from "../dtos/auth/Login.dto";
 
 function registerValidation(data: RegisterDto) {
   const schema = Joi.object({
-    firstName: Joi.string().required(),
-    lastName: Joi.string().required(),
+    firstname: Joi.string().required(),
+    lastname: Joi.string().required(),
     email: Joi.string().email().required(),
     password: Joi.string().min(6).required(),
   });

@@ -1,9 +1,10 @@
 import { Router } from "express";
 import { userController } from "../controllers/user";
 import { userInMemoryRepository } from "../adapters/userInMemoryRepository";
+import { userDatabaseRepository } from "../adapters/userDatabaseRepository";
 
 const router = Router();
-const repo = userInMemoryRepository();
+const repo = userDatabaseRepository();
 const controller = userController(repo);
 
 router.get("/", controller.getUsers);

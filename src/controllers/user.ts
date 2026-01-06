@@ -14,7 +14,7 @@ export const userController = (repo: IUserRepository) => {
   };
 
   const getUserById = async (
-    req: Request<{ id: string }>,
+    req: Request<{ id: number }>,
     res: Response<User | { message: string }>
   ): Promise<void> => {
     try {
@@ -43,7 +43,7 @@ export const userController = (repo: IUserRepository) => {
   };
 
   const updateUser = async (
-    req: Request<{ id: string }>,
+    req: Request<{ id: number }>,
     res: Response<User | { message: string }>
   ): Promise<void> => {
     try {
@@ -59,7 +59,7 @@ export const userController = (repo: IUserRepository) => {
   };
 
   const deleteUser = async (
-    req: Request<{ id: string }>,
+    req: Request<{ id: number }>,
     res: Response<{ message: string }>
   ): Promise<void> => {
     try {

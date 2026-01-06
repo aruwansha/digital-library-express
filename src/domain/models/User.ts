@@ -1,11 +1,11 @@
 export interface User {
-  id: string;
-  firstName: string;
-  lastName: string;
+  id: number;
+  firstname: string;
+  lastname: string;
   email: string;
   password: string;
-  maxBorrowLimit?: number;
-  roleId?: number;
-  createdAt: Date;
-  updatedAt: Date;
+  max_borrow_limit?: number;
+  role_id?: number;
+  created_at: Date;
+  updated_at: Date;
 }

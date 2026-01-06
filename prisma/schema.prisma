@@ -1,0 +1,214 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/* =====================
+   ENUMS
+===================== */
+
+enum BookCopyStatus {
+  AVAILABLE
+  BORROWED
+  LOST
+  DAMAGED
+}
+
+enum BorrowingStatus {
+  BORROWED
+  RETURNED
+  OVERDUE
+}
+
+enum PenaltyStatus {
+  UNPAID
+  PAID
+}
+
+enum ReservationStatus {
+  ACTIVE
+  CANCELLED
+  COMPLETED
+}
+
+/* =====================
+   TABLES
+===================== */
+
+model users {
+  id                Int              @id @default(autoincrement())
+  firstname         String
+  lastname          String
+  email             String           @unique
+  password          String
+  max_borrow_limit  Int
+  role_id           Int
+  created_at        DateTime         @default(now())
+  updated_at        DateTime         @updatedAt
+
+  role              roles            @relation(fields: [role_id], references: [id])
+  borrowings        borrowings[]
+  penalties         penalties[]
+  reservations      reservations[]
+  activity_logs     activity_logs[]
+
+  @@map("users")
+}
+
+model roles {
+  id        Int     @id @default(autoincrement())
+  name      String
+  code      String  @unique
+
+  users     users[]
+
+  @@map("roles")
+}
+
+model books {
+  id            Int            @id @default(autoincrement())
+  isbn          String         @unique
+  title         String
+  author_id     Int?
+  publisher_id  Int?
+  year          Int
+  image         Bytes?
+  category_id   Int
+  created_at    DateTime       @default(now())
+  updated_at    DateTime       @updatedAt
+
+  author        authors?        @relation(fields: [author_id], references: [id])
+  publisher     publishers?    @relation(fields: [publisher_id], references: [id])
+  category      categories    @relation(fields: [category_id], references: [id])
+  book_copies   book_copies[]
+  book_genres   book_genres[]
+  reservations  reservations[]
+
+  @@map("books")
+}
+
+model categories {
+  id      Int     @id @default(autoincrement())
+  name    String
+  code    String  @unique
+
+  books   books[]
+
+  @@map("categories")
+}
+
+model book_copies {
+  id          Int              @id @default(autoincrement())
+  book_id     Int
+  copy_code   String           @unique
+  status      BookCopyStatus
+  created_at  DateTime         @default(now())
+  updated_at  DateTime         @updatedAt
+
+  book        books            @relation(fields: [book_id], references: [id])
+  borrowings  borrowings[]
+
+  @@map("book_copies")
+}
+
+model genres {
+  id          Int            @id @default(autoincrement())
+  name        String
+  code        String         @unique
+
+  book_genres book_genres[]
+
+  @@map("genres")
+}
+
+model book_genres {
+  book_id   Int
+  genre_id  Int
+
+  book      books   @relation(fields: [book_id], references: [id])
+  genre    genres  @relation(fields: [genre_id], references: [id])
+
+  @@id([book_id, genre_id])
+  @@map("book_genres")
+}
+
+model authors {
+  id     Int     @id @default(autoincrement())
+  name   String
+
+  books  books[]
+
+  @@map("authors")
+}
+
+model publishers {
+  id     Int     @id @default(autoincrement())
+  name   String
+
+  books  books[]
+
+  @@map("publishers")
+}
+
+model borrowings {
+  id            Int              @id @default(autoincrement())
+  user_id       Int
+  book_copy_id  Int
+  borrowed_at   DateTime
+  due_date      DateTime
+  returned_at   DateTime?
+  status        BorrowingStatus
+  created_at    DateTime         @default(now())
+  updated_at    DateTime         @updatedAt
+
+  user          users            @relation(fields: [user_id], references: [id])
+  book_copy     book_copies      @relation(fields: [book_copy_id], references: [id])
+  penalties     penalties[]
+
+  @@map("borrowings")
+}
+
+model penalties {
+  id            Int           @id @default(autoincrement())
+  user_id       Int
+  borrowing_id Int
+  amount        Int
+  reason        String
+  status        PenaltyStatus
+  created_at    DateTime      @default(now())
+  updated_at    DateTime      @updatedAt
+
+  user          users         @relation(fields: [user_id], references: [id])
+  borrowing     borrowings    @relation(fields: [borrowing_id], references: [id])
+
+  @@map("penalties")
+}
+
+model reservations {
+  id           Int                @id @default(autoincrement())
+  user_id      Int
+  book_id      Int
+  status       ReservationStatus
+  reserved_at  DateTime           @default(now())
+
+  user         users              @relation(fields: [user_id], references: [id])
+  book         books              @relation(fields: [book_id], references: [id])
+
+  @@map("reservations")
+}
+
+model activity_logs {
+  id           Int       @id @default(autoincrement())
+  user_id      Int
+  action       String
+  entity_type  String
+  entity_id    Int
+  created_at   DateTime  @default(now())
+
+  user         users     @relation(fields: [user_id], references: [id])
+
+  @@map("activity_logs")
+}

@@ -1,6 +1,8 @@
 export interface RegisterDto {
   email: string;
   password: string;
-  firstName: string;
-  lastName: string;
+  firstname: string;
+  lastname: string;
+  role_id: number;
+  max_borrow_limit: number;
 }
