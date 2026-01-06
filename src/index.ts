@@ -3,8 +3,8 @@ import dotenv from "dotenv";
 // environment
 dotenv.config();
 
-import authRouter from './routes/auth.routes'
-import usersRouter from './routes/user.routes'
+import authRouter from './routes/auth.route'
+import usersRouter from './routes/user.route'
 
 const app = express();
 
