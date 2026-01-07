@@ -76,13 +76,13 @@ model books {
   publisher_id  Int?
   year          Int
   image         Bytes?
-  category_id   Int
+  category_id   Int?
   created_at    DateTime       @default(now())
   updated_at    DateTime       @updatedAt
 
   author        authors?        @relation(fields: [author_id], references: [id])
   publisher     publishers?    @relation(fields: [publisher_id], references: [id])
-  category      categories    @relation(fields: [category_id], references: [id])
+  category      categories?    @relation(fields: [category_id], references: [id])
   book_copies   book_copies[]
   book_genres   book_genres[]
   reservations  reservations[]
