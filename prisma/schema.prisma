@@ -7,34 +7,6 @@ datasource db {
 }
 
 /* =====================
-   ENUMS
-===================== */
-
-enum BookCopyStatus {
-  AVAILABLE
-  BORROWED
-  LOST
-  DAMAGED
-}
-
-enum BorrowingStatus {
-  BORROWED
-  RETURNED
-  OVERDUE
-}
-
-enum PenaltyStatus {
-  UNPAID
-  PAID
-}
-
-enum ReservationStatus {
-  ACTIVE
-  CANCELLED
-  COMPLETED
-}
-
-/* =====================
    TABLES
 ===================== */
 
@@ -104,7 +76,7 @@ model book_copies {
   id          Int              @id @default(autoincrement())
   book_id     Int
   copy_code   String           @unique
-  status      BookCopyStatus
+  status      String           @default("available")
   created_at  DateTime         @default(now())
   updated_at  DateTime         @updatedAt
 
@@ -160,7 +132,7 @@ model borrowings {
   borrowed_at   DateTime
   due_date      DateTime
   returned_at   DateTime?
-  status        BorrowingStatus
+  status        String           @default("borrowed")
   created_at    DateTime         @default(now())
   updated_at    DateTime         @updatedAt
 
@@ -177,7 +149,7 @@ model penalties {
   borrowing_id Int
   amount        Int
   reason        String
-  status        PenaltyStatus
+  status        String        @default("unpaid")
   created_at    DateTime      @default(now())
   updated_at    DateTime      @updatedAt
 
@@ -191,7 +163,7 @@ model reservations {
   id           Int                @id @default(autoincrement())
   user_id      Int
   book_id      Int
-  status       ReservationStatus
+  status       String             @default("active")
   reserved_at  DateTime           @default(now())
 
   user         users              @relation(fields: [user_id], references: [id])
